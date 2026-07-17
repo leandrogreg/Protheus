@@ -1,222 +1,90 @@
 # Pull Request
 
-## ?? Resumo
+## 1. Identifica√ß√£o
 
-Descreva de forma objetiva o que foi desenvolvido.
+- Chamado:
+- Solicitante:
+- Desenvolvedor:
+- Revisor t√©cnico:
+- M√≥dulo Protheus:
+- Ambiente de teste:
 
-Exemplo:
-CorreÁ„o da rotina MATA330 para otimizar o c·lculo do custo mÈdio e eliminar consultas duplicadas na SD3.
+## 2. Objetivo
 
----
+Descreva o problema e a solu√ß√£o implementada.
 
-## ?? Objetivo
+## 3. Tipo de altera√ß√£o
 
-Qual problema esta alteraÁ„o resolve?
+- [ ] Nova funcionalidade
+- [ ] Corre√ß√£o
+- [ ] Hotfix
+- [ ] Refatora√ß√£o
+- [ ] Documenta√ß√£o
+- [ ] Configura√ß√£o
 
-- [ ] CorreÁ„o de Bug
-- [ ] Nova Funcionalidade
-- [ ] Melhoria
-- [ ] RefatoraÁ„o
-- [ ] Performance
-- [ ] AtualizaÁ„o TÈcnica
+## 4. Fontes alterados
 
-N˙mero da Issue/Chamado:
+Liste todos os arquivos alterados:
 
-#
+- `PLXX000000.PRW`
 
----
+## 5. Itens impactados
 
-## ?? MÛdulo
-
-- [ ] Estoque
-- [ ] Compras
-- [ ] PCP
-- [ ] Faturamento
-- [ ] Financeiro
-- [ ] Fiscal
-- [ ] RH
-- [ ] Framework
-- [ ] Outro
-
----
-
-## ?? Fontes Alterados
-
-| Fonte | Tipo | DescriÁ„o |
-|--------|------|-----------|
-| PLPE040015.PRW | PE | ValidaÁ„o da MATA330 |
-| MATA330.PRX | Padr„o | Consulta utilizada como referÍncia |
-| PLFU040021.PRW | FunÁ„o | Nova funÁ„o de c·lculo |
-
----
-
-## ??? Objetos Impactados
-
-- [ ] Tabelas
-- [ ] Õndices
-- [ ] Campos
-- [ ] Menus
-- [ ] Par‚metros
-- [ ] Perguntas SX1
-- [ ] Gatilhos
+- [ ] Fonte ADVPL
+- [ ] Fonte TLPP
+- [ ] Banco de dados
+- [ ] Dicion√°rio
+- [ ] Menu
+- [ ] Par√¢metro
 - [ ] Schedule
-- [ ] APIs
-- [ ] WebServices
-- [ ] Jobs
-- [ ] RelatÛrios
+- [ ] Relat√≥rio
+- [ ] Integra√ß√£o
+- [ ] API
+- [ ] Configura√ß√£o
 
+### Detalhamento dos impactos
 
----
+- Rotinas:
+- Tabelas:
+- Campos:
+- Par√¢metros:
+- Menus:
+- Jobs:
+- Integra√ß√µes:
 
-## ?? Impacto TÈcnico
+## 6. Testes realizados
 
-Explique resumidamente o impacto da alteraÁ„o.
+### Cen√°rio 1
 
-Exemplo:
+- Entrada:
+- Resultado esperado:
+- Resultado obtido:
 
-Foi removida uma consulta repetitiva na SD3, reduzindo aproximadamente 70% do tempo de processamento.
+## 7. Evid√™ncias
 
----
+Anexar prints, logs, resultados e documentos de aprova√ß√£o.
 
-## ?? Testes Realizados
+## 8. Implanta√ß√£o
 
-Ambiente
+Descreva os procedimentos necess√°rios para implanta√ß√£o.
 
-- [ ] Desenvolvimento
-- [ ] HomologaÁ„o
+## 9. Rollback
 
-Testes executados
+Descreva como desfazer a altera√ß√£o em caso de problema.
 
-- [ ] Inclus„o
-- [ ] AlteraÁ„o
-- [ ] Exclus„o
-- [ ] Cancelamento
-- [ ] Reprocessamento
-- [ ] Performance
-- [ ] Regress„o
+## 10. Checklist
 
-Resultado
-
-? Sucesso
-
----
-
-## ?? EvidÍncias
-
-Adicionar:
-
-- Prints
-- VÌdeos
-- Logs
-- SQL
-- RelatÛrios
-
----
-
-
-
----
-
-## ?? Rollback
-
-Como desfazer esta alteraÁ„o?
-
-Exemplo:
-
-Restaurar os fontes:
-
-PLPE040015.PRW
-
-PLFU040021.PRW
-
-Remover par‚metros criados.
-
----
-
-## ?? DependÍncias
-
-Existe alguma dependÍncia?
-
-- [ ] Sim
-- [ ] N„o
-
-Se sim, descrever.
-
----
-
-## ?? Deploy
-
-Necess·rio executar:
-
-- [ ] UPDDISTR
-- [ ] APSDU
-- [ ] Compatibilizador
-- [ ] Rebuild
-- [ ] AtualizaÁ„o SX
-- [ ] Schedule
-- [ ] ServiÁo Windows
-- [ ] AppServer
-
----
-
-# ? Checklist
-
-## Desenvolvimento
-
-- [ ] CÛdigo compilado sem erro
-- [ ] Seguiu padr„o de nomenclatura
-- [ ] Coment·rios adicionados
-- [ ] Sem cÛdigo comentado
-- [ ] Sem vari·veis n„o utilizadas
-- [ ] Sem mensagens de teste
-
----
-
-## Banco de Dados
-
-- [ ] Scripts revisados
-- [ ] Õndices revisados
-- [ ] Performance validada
-
----
-
-## Git
-
-- [ ] Branch atualizada
-- [ ] Sem conflito
-- [ ] Commits organizados
-- [ ] Issue vinculada
-
----
-
-## HomologaÁ„o
-
-- [ ] Usu·rio homologou
-- [ ] EvidÍncias anexadas
-- [ ] Rollback definido
-
----
-
-## AprovaÁ„o
-
-### Desenvolvedor
-
-Nome:
-
----
-
-### Revisor TÈcnico
-
-Nome:
-
----
-
-### Tech Lead
-
-Nome:
-
----
-
-### Data
-
-____/____/____
+- [ ] Fonte compilado em homologa√ß√£o sem erros
+- [ ] Teste funcional realizado
+- [ ] Revis√£o t√©cnica realizada por outro analista
+- [ ] Evid√™ncias anexadas
+- [ ] Sem conflitos com a `main`
+- [ ] Impactos em dicion√°rio avaliados
+- [ ] Impactos em menus avaliados
+- [ ] Impactos em par√¢metros avaliados
+- [ ] Impactos em schedules avaliados
+- [ ] Impactos em outras rotinas avaliados
+- [ ] Backup ou rollback definido, quando aplic√°vel
+- [ ] Patch padr√£o validado, quando aplic√°vel
+- [ ] Aprova√ß√£o para produ√ß√£o registrada
+- [ ] Aceite do usu√°rio solicitante registrado

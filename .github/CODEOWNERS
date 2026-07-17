@@ -1,0 +1,21 @@
+# Revisor padrão para todo o repositório
+* @leandrogreg
+
+# Fontes Protheus
+*.prw @leandrogreg
+*.tlpp @leandrogreg
+*.prx @leandrogreg
+
+# Banco de dados
+*.sql @leandrogreg
+
+# Configurações
+*.ini @leandrogreg
+*.json @leandrogreg
+*.xml @leandrogreg
+
+# Documentação
+/docs/ @leandrogreg
+
+# Configurações do GitHub
+/.github/ @leandrogreg
