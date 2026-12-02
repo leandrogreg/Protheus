@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-Este repositÃ³rio tem como objetivo armazenar, controlar e versionar os fontes customizados do Protheus, documentaÃ§Ãµes tÃ©cnicas, evidÃªncias de testes, aprovaÃ§Ãµes de Pull Request e arquivos necessÃ¡rios para deploy.
+Este repositÃ³rio tem como objetivo armazenar, controlar e versionar os fontes customizados do Protheus, documentaÃ§Ãµes tÃ©cnicas, evidÃªncias de testes, aprovaÃ§Ãµes de pull requests e arquivos necessÃ¡rios para deploy.
 
-## Estrutura de Pastas
+## Estrutura de pastas
 
 ```text
 fontes/
@@ -12,37 +12,24 @@ documentacao/
 testes/
 banco-de-dados/
 deploy/
+```
 
-## Estrutura de Pastas
+## Fluxo de desenvolvimento
 
-master
-feature/nome-da-demanda
-bugfix/nome-da-correcao
-hotfix/nome-da-correcao
+1. Atualize a `main` e crie uma branch seguindo o [padrÃ£o de contribuiÃ§Ã£o](CONTRIBUTING.md).
+2. Desenvolva a alteraÃ§Ã£o, execute os testes e reÃºna as evidÃªncias.
+3. Abra um pull request para a `main` usando o [modelo padrÃ£o](.github/PULL_REQUEST_TEMPLATE.md).
+4. Solicite a revisÃ£o tÃ©cnica, realize a homologaÃ§Ã£o e registre o aceite do usuÃ¡rio.
+5. Resolva as conversas de revisÃ£o e faÃ§a o squash merge apÃ³s a aprovaÃ§Ã£o.
 
+## Regras obrigatÃ³rias
 
-Fluxo de Desenvolvimento
-1. Atualizar a branch principal.
-2.Criar uma nova branch.
-3.Desenvolver a alteração.
-4.Executar testes unitários.
-5.Gerar evidências.
-6.Criar Pull Request.
-7.Solicitar aprovação técnica.
-8.Realizar homologação do usuário.
-9.Anexar documentação e evidências.
-10.Realizar merge após aprovação.
+- Envie alteraÃ§Ãµes para a `main` por pull request com aprovaÃ§Ã£o tÃ©cnica de outra pessoa com acesso de escrita.
+- Anexe evidÃªncias de teste e registre o aceite do usuÃ¡rio para alteraÃ§Ãµes homologadas.
+- Mantenha senhas, arquivos sensÃ­veis e configuraÃ§Ãµes de ambiente fora do controle de versÃ£o.
 
+## Contatos
 
-Regras Obrigatórias
-Não realizar commit direto na master.
-Todo desenvolvimento deve ser feito em branch própria.
-Todo Pull Request deve possuir aprovação técnica.
-Todo ajuste deve possuir evidência de teste.
-Toda alteração homologada deve possuir aceite do usuário.
-Arquivos sensíveis, senhas e configurações de ambiente não devem ser versionados.
-Contatos
-
-Responsável técnico: Equipe de Desenvolvimento
-Área: Tecnologia da Informação
-Empresa: Grupo CDM
+- ResponsÃ¡vel tÃ©cnico: Equipe de Desenvolvimento
+- Ãrea: Tecnologia da InformaÃ§Ã£o
+- Empresa: Grupo CDM

@@ -23,6 +23,17 @@
 - docs/CH-0000-descricao
 - chore/CH-0000-descricao
 
+Use quatro dígitos no chamado e escreva a descrição em minúsculas, com hífens entre palavras.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c fix/CH-0123-corrige-saldo
+git push -u origin fix/CH-0123-corrige-saldo
+```
+
+Abra o pull request com destino à `main`. A proteção exige uma aprovação de outra pessoa com acesso de escrita e a resolução das conversas de revisão. Um novo commit que altera o que foi revisado invalida a aprovação anterior.
+
 ## Padrão de commits
 
 - feat: nova funcionalidade
