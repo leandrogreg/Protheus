@@ -36,9 +36,17 @@ Abra o pull request com destino à `main`. A proteção exige uma aprovação de
 
 ## Padrão de commits
 
-- feat: nova funcionalidade
-- fix: correção de erro
-- docs: alteração em documentação
-- refactor: refatoração sem alterar comportamento
-- test: criação ou alteração de testes
-- chore: configuração ou manutenção
+Cada mensagem de commit começa com um dos prefixos abaixo, seguido de um espaço e uma descrição da mudança.
+
+- `feat:` para funcionalidade
+- `fix:` para correção
+- `refactor:` para refatoração
+- `docs:` para documentação
+- `test:` para testes
+- `chore:` para ajustes gerais
+
+```text
+fix: corrige liberacao parcial de pedido
+```
+
+Use o mesmo padrão no título do pull request. O GitHub usa esse título por padrão na mensagem do squash merge. A checagem **Prefixos de commit** valida o título e os commits dos PRs para a `main`.
