@@ -25,7 +25,7 @@
 
 Use quatro dígitos no chamado e escreva a descrição em minúsculas, com hífens entre palavras.
 
-Com os hooks ativos, o Git verifica nomes em atualizações de branches locais, inclusive ao criar uma branch. O hook de push também verifica os nomes de origem e destino quando o push aponta para uma branch. A `main` fica dispensada do padrão de nome.
+Com os hooks ativos, o Git verifica nomes em atualizações de branches locais, inclusive ao criar uma branch. O hook de push também verifica os nomes de origem e destino quando o push aponta para uma branch. A `main` fica dispensada do padrão de nome. Se o Git aceitar um nome fora do padrão ao renomear uma branch com `git branch -m`, o hook recusa o nome no próximo push.
 
 ```bash
 git switch main
