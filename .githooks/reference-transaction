@@ -1,0 +1,11 @@
+#!/bin/sh
+
+[ "$1" = prepared ] || exit 0
+. "$(dirname "$0")/branch-name.sh" || exit 1
+
+while IFS=' ' read -r old_oid new_oid ref; do
+    # Um novo OID zerado sinaliza exclusão, inclusive de branches antigas fora do padrão.
+    case "$new_oid" in
+        *[!0]*) validate_branch_ref "$ref" || exit 1 ;;
+    esac
+done

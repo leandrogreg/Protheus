@@ -25,6 +25,8 @@
 
 Use quatro dígitos no chamado e escreva a descrição em minúsculas, com hífens entre palavras.
 
+Com os hooks ativos, o Git verifica nomes em atualizações de branches locais, inclusive ao criar uma branch. O hook de push também verifica os nomes de origem e destino quando o push aponta para uma branch. A `main` fica dispensada do padrão de nome.
+
 ```bash
 git switch main
 git pull --ff-only origin main
@@ -53,7 +55,7 @@ Use o mesmo padrão no título do pull request. O GitHub usa esse título por pa
 
 ### Ativar a validação no clone
 
-Depois que o hook estiver na `main`, execute na raiz do clone. Se houver trabalho em andamento, salve as alterações antes de trocar de branch.
+Execute na raiz do clone para ativar os hooks de nomes de branches e de mensagens de commit. Se houver trabalho em andamento, salve as alterações antes de trocar de branch.
 
 ```bash
 git switch main
