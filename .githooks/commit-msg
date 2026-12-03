@@ -1,0 +1,12 @@
+#!/bin/sh
+
+IFS= read -r subject < "$1"
+
+if printf '%s\n' "$subject" | LC_ALL=C grep -Eq '^(feat|fix|refactor|docs|test|chore): [^[:space:]]'; then
+    exit 0
+fi
+
+printf '%s\n' \
+    'Commit recusado. Use feat:, fix:, refactor:, docs:, test: ou chore: seguido de um espaço e uma descrição.' \
+    'Exemplo: fix: corrige liberacao parcial de pedido' >&2
+exit 1

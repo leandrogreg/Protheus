@@ -1,0 +1,77 @@
+name: Prefixos de commit em PRs
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: commit-prefixes-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commit-prefixes:
+    name: Prefixos de commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validar mensagens de commit e título do PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          pattern = re.compile(r"(feat|fix|refactor|docs|test|chore): \S")
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+          owner, repository = os.environ["GITHUB_REPOSITORY"].split("/")
+          query = """
+          query($owner: String!, $repo: String!, $number: Int!, $endCursor: String) {
+            repository(owner: $owner, name: $repo) {
+              pullRequest(number: $number) {
+                title
+                headRefOid
+                commits(first: 100, after: $endCursor) {
+                  nodes { commit { oid message } }
+                  pageInfo { hasNextPage endCursor }
+                }
+              }
+            }
+          }
+          """
+          response = subprocess.check_output(
+              ["gh", "api", "graphql", "--paginate", "--slurp", "-f", f"query={query}",
+               "-F", f"owner={owner}", "-F", f"repo={repository}", "-F", f"number={event['number']}"],
+              encoding="utf-8",
+          )
+          pages = [page["data"]["repository"]["pullRequest"] for page in json.loads(response)]
+          head = event["pull_request"]["head"]["sha"]
+          if any(page["headRefOid"] != head for page in pages):
+              raise SystemExit("O PR recebeu novos commits. Confira a execução mais recente.")
+
+          errors = []
+          if not pattern.match(pages[-1]["title"]):
+              errors.append("Título do PR fora do padrão.")
+          for page in pages:
+              for node in page["commits"]["nodes"]:
+                  commit = node["commit"]
+                  if not pattern.match(commit["message"]):
+                      errors.append(f"Commit {commit['oid'][:12]} fora do padrão.")
+
+          if errors:
+              print("\n".join(errors), flush=True)
+              raise SystemExit(
+                  "Use feat:, fix:, refactor:, docs:, test: ou chore:, "
+                  "seguido de um espaço e uma descrição. "
+                  "Exemplo: fix: corrige liberacao parcial de pedido"
+              )
+          print("Mensagens de commit e título do PR válidos.")
+          PY
