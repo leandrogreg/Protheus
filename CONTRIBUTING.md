@@ -50,3 +50,18 @@ fix: corrige liberacao parcial de pedido
 ```
 
 Use o mesmo padrão no título do pull request. O GitHub usa esse título por padrão na mensagem do squash merge. A checagem **Prefixos de commit** valida o título e os commits dos PRs para a `main`.
+
+### Ativar a validação no clone
+
+Depois que o hook estiver na `main`, execute na raiz do clone. Se houver trabalho em andamento, salve as alterações antes de trocar de branch.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git config --local core.hooksPath .githooks
+git config --local --get core.hooksPath
+```
+
+A última linha deve exibir `.githooks`. Faça a configuração uma vez por clone e crie as próximas branches de trabalho a partir da `main` atualizada. Para uma branch em andamento, incorpore a `main` para trazer o hook a essa branch.
+
+O hook `commit-msg` recusa o commit no clone se a primeira linha não seguir o padrão. No GitHub, a checagem obrigatória valida todos os commits e o título ao abrir ou atualizar um PR para a `main`. Falhas bloqueiam o merge.
