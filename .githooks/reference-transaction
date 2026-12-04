@@ -5,11 +5,6 @@
 
 refuse_creation() {
     printf 'Criação bloqueada: %s\n' "$1" >&2
-    printf '%s\n' \
-        'Para criar uma branch de trabalho, execute:' \
-        '  git switch main' \
-        '  git pull --ff-only origin main' \
-        '  git switch -c feature/descricao-da-alteracao' >&2
     exit 1
 }
 
