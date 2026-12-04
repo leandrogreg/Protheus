@@ -5,14 +5,20 @@ validate_branch_ref() {
         *) return 0 ;;
     esac
 
-    if printf '%s\n' "$branch_name" | LC_ALL=C grep -Eq '^(feature|fix|hotfix|refactor|docs|chore)/(CH-[0-9]{4}-)?[a-z0-9]+(-[a-z0-9]+)*$'; then
+    # O formato antigo só é aceito para continuar o trabalho em branches existentes.
+    legacy_ticket=
+    if [ "${2:-}" = existing ]; then
+        legacy_ticket='(CH-[0-9]{4}-)?'
+    fi
+
+    if printf '%s\n' "$branch_name" | LC_ALL=C grep -Eq "^(feature|fix|hotfix|refactor|docs|chore)/${legacy_ticket}[a-z0-9]+(-[a-z0-9]+)*$"; then
         return 0
     fi
 
     printf 'Nome de branch recusado: %s\n' "$branch_name" >&2
     printf '%s\n' \
-        'Use tipo/descricao ou tipo/CH-0000-descricao. Se informar o chamado, use quatro dígitos. Escreva a descrição em minúsculas, com hífens entre palavras.' \
+        'Use tipo/descricao com palavras minúsculas separadas por hífens. A descrição não inclui o prefixo do chamado.' \
         'Tipos aceitos: feature, fix, hotfix, refactor, docs e chore.' \
-        'Exemplos: feature/teste ou fix/CH-0123-corrige-saldo' >&2
+        'Exemplos: feature/teste ou fix/corrige-saldo' >&2
     return 1
 }
