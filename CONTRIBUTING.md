@@ -2,8 +2,8 @@
 
 ## Fluxo obrigatório
 
-1. Atualizar `origin/main` com `git fetch origin`.
-2. Criar uma branch de trabalho a partir de `origin/main`.
+1. Entrar na `main` e atualizá-la com `git pull --ff-only origin main`.
+2. Criar a branch de trabalho a partir da `main` atualizada.
 3. Desenvolver e testar em homologação.
 4. Realizar commits padronizados.
 5. Enviar a branch para o GitHub.
@@ -16,19 +16,18 @@
 
 ## Padrão de branches
 
-Use `tipo/descricao` ou `tipo/CH-0000-descricao`. Os tipos aceitos são `feature`, `fix`, `hotfix`, `refactor`, `docs` e `chore`.
+Use `tipo/descricao`. Os tipos aceitos são `feature`, `fix`, `hotfix`, `refactor`, `docs` e `chore`. Escreva a descrição em minúsculas e separe as palavras com hífens, como em `feature/teste` ou `fix/corrige-saldo`.
 
-O chamado é opcional. Quando informado, use `CH-` seguido de quatro dígitos. Escreva a descrição em minúsculas, com hífens entre palavras. Exemplos válidos incluem `feature/teste` e `fix/CH-0123-corrige-saldo`.
-
-Com os hooks ativos, o Git verifica nomes em atualizações de branches locais, inclusive ao criar uma branch. O hook de push também verifica os nomes de origem e destino quando o push aponta para uma branch. A `main` fica dispensada do padrão de nome. Se o Git aceitar um nome fora do padrão ao renomear uma branch com `git branch -m`, o hook recusa o nome no próximo push.
-
-Ao criar uma branch de trabalho, o hook exige o mesmo commit da `origin/main` e consulta o remoto para conferir se a referência local está atualizada. Se a verificação falhar, atualize `origin/main` e repita a criação. O hook faz essa consulta na criação e permite commits em branches existentes mesmo quando o remoto estiver indisponível.
+O hook bloqueia a criação de uma branch de trabalho se a branch atual for diferente da `main`, se a `main` local estiver fora de sincronia com o remoto ou se o commit inicial não corresponder à ponta da `main`. Ao bloquear, ele informa os comandos para corrigir. A consulta ao remoto só é feita para criar branches.
 
 ```bash
-git fetch origin
-git switch --no-track -c feature/teste origin/main
+git switch main
+git pull --ff-only origin main
+git switch -c feature/teste
 git push -u origin feature/teste
 ```
+
+O hook de push verifica os nomes de origem e destino. Em branches já existentes com o formato antigo, ainda é possível fazer commits e atualizar a branch remota que já existe. Novas branches usam `tipo/descricao`.
 
 Abra o pull request com destino à `main`. A proteção exige uma aprovação de outra pessoa com acesso de escrita e a resolução das conversas de revisão. Um novo commit que altera o que foi revisado invalida a aprovação anterior.
 

@@ -6,8 +6,12 @@ while IFS=' ' read -r local_ref local_oid remote_ref remote_oid; do
     [ "$local_ref" = '(delete)' ] && continue
     case "$remote_ref" in
         refs/heads/*)
-            validate_branch_ref "$local_ref" || exit 1
-            validate_branch_ref "$remote_ref" || exit 1
+            mode=
+            case "$remote_oid" in
+                *[!0]*) mode=existing ;;
+            esac
+            validate_branch_ref "$local_ref" "$mode" || exit 1
+            validate_branch_ref "$remote_ref" "$mode" || exit 1
             ;;
     esac
 done
