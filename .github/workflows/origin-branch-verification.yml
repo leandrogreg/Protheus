@@ -46,7 +46,7 @@ jobs:
           git switch --no-track -c feature/teste origin/main
           git branch docs/CH-0123-guia origin/main
           git commit --allow-empty -m 'test: cria commit em branch existente'
-          expect_rejection 'Nome de branch recusado' git branch feature/Teste origin/main
+          expect_rejection 'Nome de branch recusado' git branch feature/Outro-Nome origin/main
           expect_rejection 'Criação bloqueada para fix/de-outra-branch' git branch fix/de-outra-branch HEAD
 
           git -C ../avance -c user.name=Teste -c user.email=teste@example.invalid commit --allow-empty -m 'test: avança a main'
