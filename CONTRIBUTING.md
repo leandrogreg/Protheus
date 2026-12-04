@@ -48,17 +48,31 @@ fix: corrige liberacao parcial de pedido
 
 Use o mesmo padrão no título do pull request. O GitHub usa esse título por padrão na mensagem do squash merge. A checagem **Prefixos de commit** valida o título e os commits dos PRs para a `main`.
 
-### Ativar a validação no clone
+## Ativar os hooks pelo CMD
 
-Execute na raiz do clone para ativar os hooks de nomes de branches e de mensagens de commit. Se houver trabalho em andamento, salve as alterações antes de trocar de branch.
+A configuração é feita uma vez por clone. Antes de trocar de branch, salve as alterações em andamento. O Git precisa estar disponível no CMD.
 
-```bash
-git switch main
-git pull --ff-only origin main
-git config --local core.hooksPath .githooks
-git config --local --get core.hooksPath
-```
+1. Abra o Prompt de Comando e entre na raiz do clone do Protheus. Ajuste o caminho abaixo.
 
-A última linha deve exibir `.githooks`. Faça a configuração uma vez por clone e crie as próximas branches de trabalho a partir da `main` atualizada. Para uma branch em andamento, incorpore a `main` para trazer o hook a essa branch.
+   ```cmd
+   cd /d "C:\caminho\do\Protheus"
+   ```
+
+2. Se o arquivo `AtivarHooks.bat` ainda não estiver na pasta, atualize o clone para obtê-lo.
+
+   ```cmd
+   git switch main
+   git pull --ff-only origin main
+   ```
+
+3. Na raiz do clone, execute o script.
+
+   ```cmd
+   AtivarHooks.bat
+   ```
+
+4. Confirme que a última linha exibida foi `.githooks`. O script entra na `main`, atualiza a branch com `--ff-only`, configura os hooks neste clone e exibe o caminho configurado. Se um comando do Git falhar, corrija o erro exibido e execute o script novamente.
+
+Crie as próximas branches de trabalho a partir da `main` atualizada. Para uma branch em andamento, incorpore a `main` para trazer os arquivos dos hooks.
 
 O hook `commit-msg` recusa o commit no clone se a primeira linha não seguir o padrão. No GitHub, a checagem obrigatória valida todos os commits e o título ao abrir ou atualizar um PR para a `main`. Falhas bloqueiam o merge.
