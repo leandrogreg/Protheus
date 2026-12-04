@@ -1,0 +1,49 @@
+#!/bin/sh
+
+[ "$1" = prepared ] || exit 0
+. "$(dirname "$0")/branch-name.sh" || exit 1
+
+check_origin_main() {
+    origin_main=$(git rev-parse --verify --quiet refs/remotes/origin/main) || {
+        printf '%s\n' 'Criação bloqueada: origin/main não está disponível no clone. Execute git fetch origin.' >&2
+        return 1
+    }
+
+    remote_main=$(GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code --refs origin refs/heads/main) || {
+        printf '%s\n' 'Criação bloqueada: não foi possível consultar a main no remoto origin.' >&2
+        return 1
+    }
+
+    if [ "$origin_main" != "${remote_main%%[[:space:]]*}" ]; then
+        printf '%s\n' 'Criação bloqueada: origin/main está desatualizada. Execute git fetch origin.' >&2
+        return 1
+    fi
+}
+
+origin_main=
+while IFS=' ' read -r old_oid new_oid ref; do
+    # Um novo OID zerado sinaliza exclusão, inclusive de branches antigas fora do padrão.
+    case "$new_oid" in
+        *[!0]*) validate_branch_ref "$ref" || exit 1 ;;
+        *) continue ;;
+    esac
+
+    case "$ref" in
+        refs/heads/main) continue ;;
+        refs/heads/*) ;;
+        *) continue ;;
+    esac
+
+    case "$old_oid" in
+        *[!0]*) continue ;;
+    esac
+    # Algumas atualizações de refs existentes também informam o OID anterior como zero.
+    git show-ref --verify --quiet -- "$ref" && continue
+
+    [ -n "$origin_main" ] || check_origin_main || exit 1
+    if [ "$new_oid" != "$origin_main" ]; then
+        printf 'Criação bloqueada para %s. Use git switch --no-track -c %s origin/main.\n' \
+            "${ref#refs/heads/}" "${ref#refs/heads/}" >&2
+        exit 1
+    fi
+done
