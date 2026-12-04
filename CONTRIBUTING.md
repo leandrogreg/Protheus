@@ -2,8 +2,8 @@
 
 ## Fluxo obrigatório
 
-1. Atualizar a branch main.
-2. Criar uma branch a partir da main.
+1. Atualizar `origin/main` com `git fetch origin`.
+2. Criar uma branch de trabalho a partir de `origin/main`.
 3. Desenvolver e testar em homologação.
 4. Realizar commits padronizados.
 5. Enviar a branch para o GitHub.
@@ -22,10 +22,11 @@ O chamado é opcional. Quando informado, use `CH-` seguido de quatro dígitos. E
 
 Com os hooks ativos, o Git verifica nomes em atualizações de branches locais, inclusive ao criar uma branch. O hook de push também verifica os nomes de origem e destino quando o push aponta para uma branch. A `main` fica dispensada do padrão de nome. Se o Git aceitar um nome fora do padrão ao renomear uma branch com `git branch -m`, o hook recusa o nome no próximo push.
 
+Ao criar uma branch de trabalho, o hook exige o mesmo commit da `origin/main` e consulta o remoto para conferir se a referência local está atualizada. Se a verificação falhar, atualize `origin/main` e repita a criação. O hook faz essa consulta na criação e permite commits em branches existentes mesmo quando o remoto estiver indisponível.
+
 ```bash
-git switch main
-git pull --ff-only origin main
-git switch -c feature/teste
+git fetch origin
+git switch --no-track -c feature/teste origin/main
 git push -u origin feature/teste
 ```
 
