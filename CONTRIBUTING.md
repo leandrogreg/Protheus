@@ -16,22 +16,17 @@
 
 ## Padrão de branches
 
-- feature/CH-0000-descricao
-- fix/CH-0000-descricao
-- hotfix/CH-0000-descricao
-- refactor/CH-0000-descricao
-- docs/CH-0000-descricao
-- chore/CH-0000-descricao
+Use `tipo/descricao` ou `tipo/CH-0000-descricao`. Os tipos aceitos são `feature`, `fix`, `hotfix`, `refactor`, `docs` e `chore`.
 
-Use quatro dígitos no chamado e escreva a descrição em minúsculas, com hífens entre palavras.
+O chamado é opcional. Quando informado, use `CH-` seguido de quatro dígitos. Escreva a descrição em minúsculas, com hífens entre palavras. Exemplos válidos incluem `feature/teste` e `fix/CH-0123-corrige-saldo`.
 
 Com os hooks ativos, o Git verifica nomes em atualizações de branches locais, inclusive ao criar uma branch. O hook de push também verifica os nomes de origem e destino quando o push aponta para uma branch. A `main` fica dispensada do padrão de nome. Se o Git aceitar um nome fora do padrão ao renomear uma branch com `git branch -m`, o hook recusa o nome no próximo push.
 
 ```bash
 git switch main
 git pull --ff-only origin main
-git switch -c fix/CH-0123-corrige-saldo
-git push -u origin fix/CH-0123-corrige-saldo
+git switch -c feature/teste
+git push -u origin feature/teste
 ```
 
 Abra o pull request com destino à `main`. A proteção exige uma aprovação de outra pessoa com acesso de escrita e a resolução das conversas de revisão. Um novo commit que altera o que foi revisado invalida a aprovação anterior.
